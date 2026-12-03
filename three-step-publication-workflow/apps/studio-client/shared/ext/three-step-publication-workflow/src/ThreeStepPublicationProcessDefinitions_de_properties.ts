@@ -4,12 +4,12 @@ Object.assign(ThreeStepPublicationProcessDefinitions_properties, {
   StudioThreeStepPublication_displayName: "6-Augen Publikation",
 
   StudioThreeStepPublication_task_Compose_displayName: "Erstellen",
-  StudioThreeStepPublication_task_Approve_displayName: "Freigeben",
+  StudioThreeStepPublication_task_Approve_displayName: "Prüfen",
   StudioThreeStepPublication_task_Publish_displayName: "Bestätigen",
   StudioThreeStepPublication_task_DoPublish_displayName: "Publizieren",
 
   StudioThreeStepPublication_state_Compose_displayName: "Inhalte bearbeiten",
-  StudioThreeStepPublication_state_Approve_displayName: "Inhalte freigeben",
+  StudioThreeStepPublication_state_Approve_displayName: "Inhalte prüfen",
   StudioThreeStepPublication_state_Publish_displayName: "Freigabe bestätigen",
   StudioThreeStepPublication_state_DoPublish_displayName: "Inhalte publizieren",
 
