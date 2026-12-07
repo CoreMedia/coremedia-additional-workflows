@@ -35,34 +35,6 @@
       <artifactId>collaboration-project-api</artifactId>
     </dependency>
 
-    <!-- SQL persistence for Studio projects: provides the ProjectRepository bean in the workflow server
-         (removed with the 2512.0.0 refactoring, needed by CreateProjectAction).
-         project-sql-aggregator brings project-sql-data with ProjectSqlDataService (implements ProjectRepository). -->
-    <dependency>
-      <groupId>com.coremedia.cms</groupId>
-      <artifactId>project-sql-aggregator</artifactId>
-      <scope>runtime</scope>
-      <exclusions>
-        <!-- hibernate-core is declared below as a direct dependency (managed version 7.4.15.Final; spring-boot-hibernate would bring 7.4.13.Final) -->
-        <exclusion>
-          <groupId>org.hibernate.orm</groupId>
-          <artifactId>hibernate-core</artifactId>
-        </exclusion>
-      </exclusions>
-    </dependency>
-
-    <dependency>
-      <groupId>com.coremedia.cms</groupId>
-      <artifactId>coremedia-hibernate</artifactId>
-      <scope>runtime</scope>
-      <exclusions>
-        <!-- hibernate-core is declared below as a direct dependency (managed version 7.4.15.Final; spring-boot-hibernate would bring 7.4.13.Final) -->
-        <exclusion>
-          <groupId>org.hibernate.orm</groupId>
-          <artifactId>hibernate-core</artifactId>
-        </exclusion>
-      </exclusions>
-    </dependency>
 
     <!-- THIRD-PARTY dependencies -->
     <dependency>
@@ -93,12 +65,6 @@
       <scope>provided</scope>
     </dependency>
 
-    <dependency>
-      <groupId>org.hibernate.orm</groupId>
-      <artifactId>hibernate-core</artifactId>
-      <!-- version managed by middle-thirdparty-bom (7.4.15.Final, same as the CoreMedia modules) -->
-      <scope>runtime</scope>
-    </dependency>
 
     <!-- TEST dependencies -->
 
