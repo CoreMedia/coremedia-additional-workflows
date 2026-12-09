@@ -35,20 +35,20 @@ const getWorkflowPlugin = async (): Promise<PublicationWorkflowPlugin> => {
       },
       {
         task: PublicationWorkflowConstants.APPROVE_TASK_NAME,
-        defaultNextTask: PublicationWorkflowConstants.PUBLISH_TASK_NAME,
+        defaultNextTask: "ThreeStepPublish",
         nextSteps: [
           {
             name: PublicationWorkflowConstants.COMPOSE_TASK_NAME,
             allowAlways: true,
           },
           {
-            name: PublicationWorkflowConstants.PUBLISH_TASK_NAME,
+            name: "ThreeStepPublish",
             isAssignmentTask: true,
           },
         ],
       },
       {
-        task: PublicationWorkflowConstants.PUBLISH_TASK_NAME,
+        task: "ThreeStepPublish",
         defaultNextTask: "DoPublish",
         nextSteps: [
           {
@@ -84,7 +84,7 @@ const getWorkflowLocalization = async (): Promise<WorkflowLocalizationConfig> =>
         displayName: localize("StudioThreeStepPublication_state_Approve_displayName"),
         confirm: localize("StudioThreeStepPublication_state_Approve_confirm"),
       },
-      Publish: {
+      ThreeStepPublish: {
         displayName: localize("StudioThreeStepPublication_state_Publish_displayName"),
         confirm: localize("StudioThreeStepPublication_state_DoPublish_confirm"),
       },
@@ -96,7 +96,7 @@ const getWorkflowLocalization = async (): Promise<WorkflowLocalizationConfig> =>
     tasks: {
       Compose: localize("StudioThreeStepPublication_task_Compose_displayName"),
       Approve: localize("StudioThreeStepPublication_task_Approve_displayName"),
-      Publish: localize("StudioThreeStepPublication_task_Publish_displayName"),
+      ThreeStepPublish: localize("StudioThreeStepPublication_task_Publish_displayName"),
       DoPublish: localize("StudioThreeStepPublication_task_DoPublish_displayName"),
     }
   }

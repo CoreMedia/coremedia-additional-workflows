@@ -26,8 +26,8 @@
     <Variable name="comment" type="String"/>
     <AggregationVariable name="assignedUsers_Approve" type="User"/>
     <AggregationVariable name="assignedGroups_Approve" type="Group"/>
-    <AggregationVariable name="assignedUsers_Publish" type="User"/>
-    <AggregationVariable name="assignedGroups_Publish" type="Group"/>
+    <AggregationVariable name="assignedUsers_ThreeStepPublish" type="User"/>
+    <AggregationVariable name="assignedGroups_ThreeStepPublish" type="Group"/>
     <AggregationVariable name="changeSet" type="Resource"/>
     <AggregationVariable name="comments" type="String"/>
 
@@ -54,8 +54,8 @@
       <Writes variable="comments"/>
       <Writes variable="assignedUsers_Approve"/>
       <Writes variable="assignedGroups_Approve"/>
-      <Writes variable="assignedUsers_Publish"/>
-      <Writes variable="assignedGroups_Publish"/>
+      <Writes variable="assignedUsers_ThreeStepPublish"/>
+      <Writes variable="assignedGroups_ThreeStepPublish"/>
     </InitialAssignment>
 
     <Assignment>
@@ -65,14 +65,14 @@
       <Reads variable="comments"/>
       <Reads variable="assignedUsers_Approve"/>
       <Reads variable="assignedGroups_Approve"/>
-      <Reads variable="assignedUsers_Publish"/>
-      <Reads variable="assignedGroups_Publish"/>
+      <Reads variable="assignedUsers_ThreeStepPublish"/>
+      <Reads variable="assignedGroups_ThreeStepPublish"/>
     </Assignment>
 
     <AutomatedTask name="AssignUser"
                    description="assignuser-task" successor="CheckEmptyChangeSet">
       <Action class="ExcludeUser" task="Approve" userVariable="OWNER_"/>
-      <Action class="ExcludeUser" task="Publish" userVariable="OWNER_"/>
+      <Action class="ExcludeUser" task="ThreeStepPublish" userVariable="OWNER_"/>
       <Action class="RegisterPendingProcess" userVariable="OWNER_"/>
     </AutomatedTask>
 
@@ -110,7 +110,7 @@
       </Assignment>
 
       <ExitAction class="ExcludePerformer" task="Compose"/>
-      <ExitAction class="ExcludePerformer" task="Publish"/>
+      <ExitAction class="ExcludePerformer" task="ThreeStepPublish"/>
       <ExitAction class="RegisterPendingProcess"/>
 
       <ExitAction class="ApproveResource" gui="true"
@@ -130,15 +130,15 @@
         </Equal>
       </Condition>
       <Then successor="Compose"/>
-      <Else successor="Publish"/>
+      <Else successor="ThreeStepPublish"/>
     </If>
 
-    <UserTask name="Publish"
+    <UserTask name="ThreeStepPublish"
               description="studio-three-step-publication-approve-task"
               successor="ApproveOrDoPublish" reexecutable="true">
       <Performers policyClass="com.coremedia.cap.workflow.plugin.AssignableResourcePermissionsPerformersPolicy"
-                  assignedUsersVariable="assignedUsers_Publish"
-                  assignedGroupsVariable="assignedGroups_Publish"
+                  assignedUsersVariable="assignedUsers_ThreeStepPublish"
+                  assignedGroupsVariable="assignedGroups_ThreeStepPublish"
                   rights="publish"/>
       <Rights>
         <Grant group="administratoren" rights="read, accept, cancel, delegate, reject"/>
@@ -148,8 +148,8 @@
       </Rights>
 
       <Assignment>
-        <Reads variable="assignedUsers_Publish"/>
-        <Reads variable="assignedGroups_Publish"/>
+        <Reads variable="assignedUsers_ThreeStepPublish"/>
+        <Reads variable="assignedGroups_ThreeStepPublish"/>
         <Reads variable="subject"/>
         <Writes variable="comment"/>
         <Reads description="approve-changeSet" variable="changeSet" contentEditable="false"/>
@@ -236,7 +236,7 @@
       </Assignment>
 
       <ExitAction class="ExcludePerformer" task="Approve"/>
-      <ExitAction class="ExcludePerformer" task="Publish"/>
+      <ExitAction class="ExcludePerformer" task="ThreeStepPublish"/>
       <ExitAction class="RegisterPendingProcess"/>
     </UserTask>
 
